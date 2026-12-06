@@ -20,10 +20,12 @@ Unsupervised Hidden Markov Model (HMM) parameter learning with the **Baum–Welc
 │   ├── r4_baum_welch.py               # R4: Scaled forward/backward, γ/ξ, re-estimation, EM loop
 │   ├── r5_convergence.py              # R5: Convergence checks, tolerance sensitivity, log-likelihood plots
 │   ├── r6_results.py                  # R6: Learned parameter interpretation & ground-truth state alignment
-│   └── r7_initial_values.py           # R7: Multi-start Baum–Welch, stationarity (KKT) check, state alignment
+│   ├── r7_initial_values.py           # R7: Multi-start Baum–Welch, stationarity (KKT) check, state alignment
+│   └── r8_using_the_model.py          # R8: Viterbi decoding and held-out sequence likelihood
 ├── tests/
 │   ├── test_r4_baum_welch.py          # R4 verification (brute force, log-space, textbook step, hmmlearn)
-│   └── test_r7_initial_values.py      # R7 verification (alignment, relabelling, KKT test, refinement)
+│   ├── test_r7_initial_values.py      # R7 verification (alignment, relabelling, KKT test, refinement)
+│   └── test_r8_using_the_model.py     # R8 verification against exhaustive search
 ├── outputs/
 │   ├── r1/                            # R1 diagnostic plots (feature space, symbol distribution, timeline)
 │   ├── r4/                            # R4 learned P/E/π per initialization + log-likelihood histories
@@ -37,7 +39,8 @@ Unsupervised Hidden Markov Model (HMM) parameter learning with the **Baum–Welc
     ├── r4_baum_welch.md               # R4 algorithm, formulas, results, verification
     ├── r5_convergence.md              # R5 stopping criterion, monotonicity, log-likelihood curves
     ├── r6_results.md                  # R6 parameter interpretation & ground-truth evaluation
-    └── r7_initial_values.md           # R7 initializations, stationarity check, local maxima
+    ├── r7_initial_values.md           # R7 initializations, stationarity check, local maxima
+    └── r8_using_the_model.md          # R8 Viterbi decoding and sequence likelihood
 ```
 
 ## Documentation
@@ -49,6 +52,7 @@ Unsupervised Hidden Markov Model (HMM) parameter learning with the **Baum–Welc
 - [R5 — Convergence Analysis and Log-Likelihood Curves](docs/r5_convergence.md)
 - [R6 — Results and State Interpretation](docs/r6_results.md)
 - [R7 — Different Initial Values and Local Maxima](docs/r7_initial_values.md)
+- [R8 — Viterbi Decoding and Sequence Likelihood](docs/r8_using_the_model.md)
 
 ## Tasks Tracker *(temporary — remove before submission)*
 
@@ -61,7 +65,7 @@ Unsupervised Hidden Markov Model (HMM) parameter learning with the **Baum–Welc
 | R5 | Convergence & log-likelihood plot | Waddah & Eman | Done |
 | R6 | Results & state interpretation | Eman | Done |
 | R7 | Comparing different initializations |Odai| Done |
-| R8 | Viterbi decoding / sequence likelihood | Karam | Pending |
+| R8 | Viterbi decoding / sequence likelihood | Karam | Done |
 
 ## Reproducing R1 from Raw Data (Optional)
 
