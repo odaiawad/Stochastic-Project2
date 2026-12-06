@@ -20,7 +20,7 @@ python tests/test_r7_initial_values.py   # 8 checks
 
 - **Data and model:** the 21 unlabeled training sequences (7,352 windows), $N = 4$ hidden states, $M = 6$ symbols (R2). The 9 test sequences are used only to report a held-out log-likelihood.
 - **Stopping rule:** the R4 rule, stop when $\log L(\lambda_k) - \log L(\lambda_{k-1}) < 10^{-6}$, with a cap of **1,000** updates (R4 used 500).
-- **Stationarity check (new in this version):** a run counts as a maximum only if it is stationary on the simplex. See Section 5.2.
+- **Stationarity check:** a run counts as a maximum only if it is stationary on the simplex (relative KKT residual below $10^{-3}$). See Section 5.2.
 - **State labels:** every run is aligned to `informed_asymmetric`, the R2 order that R6 uses. Relabelling does not change the likelihood, so this only fixes the names.
 
 ## 2. Summary
@@ -45,7 +45,7 @@ python tests/test_r7_initial_values.py   # 8 checks
 *Left: training log-likelihood against iteration. Right: gap to the best maximum, symlog axes.*
 
 - `informed_asymmetric` and `weak_sticky_random_seed123` reach the same maximum. After alignment their parameters differ by less than $10^{-6}$ (max $|\Delta P| = 5.0\cdot10^{-7}$, max $|\Delta E| = 6.6\cdot10^{-7}$). Their labels are permuted (S0↔S1, S2↔S3). The weak-sticky run stays near −3,950 for about 130 updates before it climbs to the maximum, so that plateau is real but temporary.
-- `dirichlet_random_seed42` ends 1,808 log-units below the best. Its aligned emissions show the failure: S1 (horizontal rest) spreads over O2 (0.45) and O3 (0.53), and S2 and S3 both emit O1 (0.97). Its residual is still $1.1\cdot10^{-2}$ at the cap. Another 1,000 updates gained only 0.016 and reduced the residual to $1.9\cdot10^{-3}$, so it approaches a stationary point very slowly. The value −3,592.95 in R5 is the same run stopped at 500 updates.
+- `dirichlet_random_seed42` ends 1,808 log-units below the best. Its aligned emissions show the failure: S1 (horizontal rest) spreads over O2 (0.45) and O3 (0.53), and S2 and S3 both emit O1 (0.97). Its residual is still $1.1\cdot10^{-2}$ at the cap, and its log L gained only 0.003 over the last 100 updates, so it approaches a stationary point very slowly. The value −3,592.95 in R5 is the same run stopped at 500 updates.
 
 ## 4. All 23 runs
 
@@ -81,9 +81,9 @@ Runs that did not converge (1,000 updates; not classified):
 
 The 12 best-maximum runs agree after alignment: the largest differences in $P$ and $E$ are below $10^{-5}$, and $\pi = [1, 0, 0, 0]$ in all of them. The random starts need different permutations, so their raw state labels differ although the solutions are the same. The reason for $\pi = [1,0,0,0]$ is the data: all 21 training sequences begin with symbol `O0`, so all the initial mass goes to the state that emits `O0`. (The eval labels agree: all 21 subjects start with `STANDING`. This was checked only to confirm R6.)
 
-### 5.2 The stopping rule can stop EM before a maximum (correction)
+### 5.2 The stopping rule can stop EM before a maximum
 
-The earlier version of this report called runs 1013 and 1003 two local maxima (−1,789.04 and −1,798.50), explained by a "boundary trap". That was wrong. A local maximum must be stationary on the simplex. For each probability row, the derivative $\partial \log L / \partial\theta = (\text{expected count})/\theta$ must be equal for all positive entries and not larger for the zero entries. `kkt_residual` checks this with exact derivatives, and the residual is the largest relative violation.
+Runs 1013 and 1003 stop by the stopping rule at −1,789.04 and −1,798.50, but their residuals (0.98 and 91.8) show that they are not stationary, so they are not local maxima. Continuing EM from them reaches the best maximum, so the stopping rule alone cannot certify a maximum. A local maximum must be stationary on the simplex. For each probability row, the derivative $\partial \log L / \partial\theta = (\text{expected count})/\theta$ must be equal for all positive entries and not larger for the zero entries. `kkt_residual` checks this with exact derivatives, and the residual is the largest relative violation.
 
 | Run | Stopped at $\log L$ | Residual at the stop | After refinement |
 | :--- | ---: | ---: | :--- |
@@ -92,8 +92,8 @@ The earlier version of this report called runs 1013 and 1003 two local maxima (�
 | `random_seed1017` | −3,101.73 | 0.073 | $4\cdot10^{-10}$, $\log L$ unchanged |
 
 - In 1013 and 1003 the stop happened while a tiny emission of the moderate-movement state S2 was still growing: about $6\cdot10^{-11}$ for `O2` in 1013 and about $2\cdot10^{-40}$ for `O0` in 1003. Their derivatives were about twice and about 90 times the derivative of the rest of their row.
-- The mechanism: EM multiplies a tiny probability by a large factor per update, but the change in $\log L$ is that probability times its derivative. That change is almost zero, so the rule $\Delta\log L < 10^{-6}$ fires while the parameters are still far from stationary.
-- R7 therefore continues every converged run whose residual is above $10^{-3}$ (`refine`, chunks of 100 updates). Both 1013 and 1003 reached $-1{,}784.571$ within 50 further updates in the continuation test, and after refinement they belong to the best maximum.
+- The mechanism: at each update, EM multiplies a tiny probability by the ratio of its derivative to the row's derivative. Its contribution to $\log L$ is still the probability times its derivative, which is almost zero, so $\Delta\log L < 10^{-6}$ fires while the parameters are still far from stationary.
+- R7 therefore continues every converged run whose residual is above $10^{-3}$ (`refine`, chunks of 100 updates). Both 1013 and 1003 reach $-1{,}784.571$ after one chunk, and their residuals fall to about $10^{-16}$.
 - Run 1017 is different. Its residual vanished after 100 updates while its $\log L$ did not change at all ($-3{,}101.7305$ before and after), so the parameters that moved carry almost no likelihood. It is a genuine maximum.
 - Exact zeros are a different matter. An entry that is exactly 0 stays 0 under EM, because its expected counts are 0. The runs above had tiny positive entries and moved; they were not stuck at exact zeros.
 
@@ -118,7 +118,7 @@ The ranges overlap completely, so the starting likelihood does not say whether a
 
 ### 5.6 Held-out likelihood is not used for selection
 
-All 12 best-maximum runs have a test $\log L$ between −667.99 and −668.00. The other stationary maxima and the capped runs are much lower, between −1,121 and −1,644. The earlier statement that maximum 3 generalizes better (test −660.05) came from a non-stationary point and is withdrawn. The selection rule is the highest stationary training $\log L$; the test set is not used for selection.
+All 12 best-maximum runs have a test $\log L$ between −667.99 and −668.00. The other stationary maxima and the capped runs are much lower, between −1,121 and −1,644. The test set has only 9 subjects, so it is not used for selection; the selection rule is the highest stationary training $\log L$.
 
 ## 6. Conclusions
 
@@ -139,13 +139,15 @@ All 12 best-maximum runs have a test $\log L$ between −667.99 and −668.00. T
 | `outputs/r7/runs/<run>.json` | initial and final $P$, $E$, $\pi$; R4 log-likelihood history; refinement and residual fields |
 | `outputs/r7/r7_runs_summary.csv` | one row per run: status, updates, residuals, gap, aligned differences, dominant symbols |
 | `outputs/r7/r7_maxima_summary.csv` | one row per stationary maximum |
-| `outputs/r7/*.png` | the three figures above |
+| `outputs/r7/*.png` | the figures (two are shown in Sections 3–4; the third, the aligned parameters, is in the folder) |
 | `outputs/r7/r7_console_log.txt` | console output of the analysis |
+
+The JSON run files in `outputs/r7/runs/` and `r7_console_log.txt` are generated locally when the script runs; they are not committed to the repository.
 
 ## 8. Verification
 
 - Relabelling invariance and alignment: tests 1–4.
 - Stationarity test: the best maximum passes (residual about $10^{-4}$) and a perturbed point fails (tests 6–7).
 - Refinement: a run stopped after 3 updates reaches the best maximum and passes the test (test 8).
-- Reproduction: the cached runs were produced by an earlier version of R4. Re-running the informed and weak-sticky starts with the current R4 gives identical update counts, log-likelihoods and parameters (maximum difference 0).
-- Every number in this report was checked against the run files in `outputs/r7/runs/`.
+- Reproducibility: re-running the informed and weak-sticky starts with the R4 code in this repository gives identical update counts, log-likelihoods and parameters (maximum difference 0).
+- Every number in this report was checked against the run files, except the values at the stop of 1013 and 1003 (Section 5.2), which were measured before refinement and are not stored in the run files.
