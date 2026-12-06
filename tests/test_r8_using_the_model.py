@@ -50,3 +50,11 @@ def test_viterbi_supports_single_observation_and_rejects_impossible_sequence():
 
     with np.testing.assert_raises(FloatingPointError):
         viterbi_decode(np.array([0, 1]), P, E, pi)
+
+
+if __name__ == "__main__":
+    tests = [v for k, v in dict(globals()).items() if k.startswith("test_")]
+    for t in tests:
+        t()
+        print(f"PASS  {t.__name__}")
+    print(f"All {len(tests)} R8 tests passed.")
