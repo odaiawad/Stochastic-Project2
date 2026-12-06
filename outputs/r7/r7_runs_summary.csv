@@ -1,0 +1,24 @@
+run,kind,status,maximum_id,n_iter,converged,refine_updates,kkt_before_refine,kkt,initial_train_ll,final_train_ll,gap_to_best,test_ll,dominant_symbols,duplicate_pairs,max_abs_dP_vs_ref,max_abs_dE_vs_ref,max_abs_dpi_vs_ref
+random_seed1003,multistart,best maximum,1,65,True,100,9.183e+01,5.480e-16,-14937.7804,-1784.5710,0.0000,-667.9954,O0 O3 O1 O2,-,3.75e-06,4.97e-06,2.51e-84
+random_seed1013,multistart,best maximum,1,70,True,100,9.779e-01,3.438e-16,-12000.0467,-1784.5710,0.0000,-667.9954,O0 O3 O1 O2,-,3.75e-06,4.97e-06,2.51e-84
+random_seed1009,multistart,best maximum,1,44,True,0,5.843e-05,5.843e-05,-13290.6863,-1784.5710,0.0000,-667.9945,O0 O3 O1 O2,-,4.40e-06,7.52e-06,2.51e-84
+random_seed1007,multistart,best maximum,1,22,True,0,5.359e-05,5.359e-05,-13154.5733,-1784.5710,0.0000,-667.9949,O0 O3 O1 O2,-,6.77e-06,9.62e-06,1.30e-80
+random_seed1011,multistart,best maximum,1,61,True,0,1.006e-04,1.006e-04,-14246.1056,-1784.5710,0.0000,-667.9961,O0 O3 O1 O2,-,6.52e-06,7.03e-06,2.51e-84
+weak_sticky_random_seed123,named,best maximum,1,211,True,0,4.920e-05,4.920e-05,-12698.9970,-1784.5710,0.0000,-667.9956,O0 O3 O1 O2,-,4.98e-07,6.61e-07,2.51e-84
+random_seed1002,multistart,best maximum,1,59,True,0,9.320e-05,9.320e-05,-15493.0574,-1784.5710,0.0000,-667.9940,O0 O3 O1 O2,-,4.78e-06,9.02e-06,1.38e-73
+random_seed1018,multistart,best maximum,1,25,True,0,6.038e-05,6.038e-05,-13257.5132,-1784.5710,0.0000,-667.9966,O0 O3 O1 O2,-,1.59e-06,1.38e-06,1.29e-79
+random_seed1012,multistart,best maximum,1,22,True,0,6.512e-05,6.512e-05,-15116.5354,-1784.5710,0.0000,-667.9954,O0 O3 O1 O2,-,1.91e-07,6.87e-07,2.51e-84
+informed_asymmetric,named,best maximum,1,18,True,0,5.673e-05,5.673e-05,-4976.0708,-1784.5710,0.0000,-667.9956,O0 O3 O1 O2,-,0.00e+00,0.00e+00,0.00e+00
+random_seed1005,multistart,best maximum,1,62,True,0,1.391e-04,1.391e-04,-13132.2462,-1784.5710,-0.0000,-667.9965,O0 O3 O1 O2,-,6.92e-06,6.63e-06,2.51e-84
+random_seed1001,multistart,best maximum,1,40,True,0,6.614e-05,6.614e-05,-14074.2059,-1784.5710,-0.0000,-667.9956,O0 O3 O1 O2,-,6.85e-07,8.31e-07,2.51e-84
+random_seed1014,multistart,other maximum,2,101,True,0,3.156e-04,3.156e-04,-14060.7112,-3030.4654,-1245.8944,-1120.6294,O0 O3 O1 O4,-,1.89e-01,9.64e-01,2.51e-84
+random_seed1017,multistart,other maximum,3,366,True,100,7.292e-02,3.880e-10,-11784.4509,-3101.7305,-1317.1595,-1148.8331,O0 O3 O1 O1,-,8.23e-01,5.91e-01,2.51e-84
+random_seed1015,multistart,not converged (cap),-,1000,False,0,6.016e-04,6.016e-04,-14150.9967,-3111.1775,-1326.6065,-1131.8350,O0 O3 O1 O1,2-3,9.52e-01,5.90e-01,2.51e-84
+dirichlet_random_seed42,named,not converged (cap),-,1000,False,0,1.105e-02,1.105e-02,-13103.5030,-3592.9220,-1808.3510,-1224.0170,O0 O3 O1 O1,2-3,9.41e-01,9.36e-01,2.51e-84
+random_seed1008,multistart,not converged (cap),-,1000,False,0,2.830e-04,2.830e-04,-13594.3387,-3595.0554,-1810.4843,-1223.1775,O0 O3 O1 O0,0-3,8.03e-01,9.90e-01,1.00e+00
+random_seed1006,multistart,other maximum,4,818,True,0,9.329e-04,9.329e-04,-12174.9851,-3958.1948,-2173.6238,-1642.6761,O0 O1 O1 O2,1-2,9.72e-01,5.66e-01,2.51e-84
+random_seed1010,multistart,other maximum,5,479,True,0,2.633e-04,2.633e-04,-13647.9849,-3960.3455,-2175.7745,-1643.4100,O0 O0 O1 O2,0-1,9.71e-01,9.96e-01,6.79e-01
+random_seed1019,multistart,not converged (cap),-,1000,False,0,1.675e-02,1.675e-02,-14116.6011,-3962.0271,-2177.4561,-1644.4840,O0 O0 O1 O2,0-1,8.64e-01,9.89e-01,1.00e+00
+random_seed1000,multistart,other maximum,6,271,True,0,1.491e-04,1.491e-04,-13568.5959,-4185.7714,-2401.2004,-1584.6456,O0 O1 O1 O2,-,1.17e-01,9.67e-01,2.51e-84
+random_seed1016,multistart,not converged (cap),-,1000,False,0,1.566e-02,1.566e-02,-15128.0223,-4214.2920,-2429.7210,-1587.6875,O0 O1 O1 O2,1-2,7.15e-01,9.85e-01,2.51e-84
+random_seed1004,multistart,not converged (cap),-,1000,False,0,4.873e-04,4.873e-04,-16827.1142,-4216.5064,-2431.9354,-1591.3248,O0 O0 O1 O2,0-1,9.56e-01,6.32e-01,2.61e-14

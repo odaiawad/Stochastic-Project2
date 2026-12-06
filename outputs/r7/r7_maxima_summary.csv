@@ -1,0 +1,7 @@
+maximum_id,final_train_ll,gap_to_best,n_runs,runs
+1,-1784.571039,0.000000,12,random_seed1003 random_seed1013 random_seed1009 random_seed1007 random_seed1011 weak_sticky_random_seed123 random_seed1002 random_seed1018 random_seed1012 informed_asymmetric random_seed1005 random_seed1001
+2,-3030.465392,-1245.894353,1,random_seed1014
+3,-3101.730496,-1317.159456,1,random_seed1017
+4,-3958.194799,-2173.623760,1,random_seed1006
+5,-3960.345490,-2175.774450,1,random_seed1010
+6,-4185.771425,-2401.200386,1,random_seed1000
