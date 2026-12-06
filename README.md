@@ -19,21 +19,25 @@ Unsupervised Hidden Markov Model (HMM) parameter learning with the **Baum–Welc
 │   ├── r3_initialization.py           # R3: Asymmetric initializations of P, E, π + validation
 │   ├── r4_baum_welch.py               # R4: Scaled forward/backward, γ/ξ, re-estimation, EM loop
 │   ├── r5_convergence.py              # R5: Convergence checks, tolerance sensitivity, log-likelihood plots
-│   └── r6_results.py                  # R6: Learned parameter interpretation & ground-truth state alignment
+│   ├── r6_results.py                  # R6: Learned parameter interpretation & ground-truth state alignment
+│   └── r7_initial_values.py           # R7: Multi-start Baum–Welch, stationarity (KKT) check, state alignment
 ├── tests/
-│   └── test_r4_baum_welch.py          # R4 verification (brute force, log-space, textbook step, hmmlearn)
+│   ├── test_r4_baum_welch.py          # R4 verification (brute force, log-space, textbook step, hmmlearn)
+│   └── test_r7_initial_values.py      # R7 verification (alignment, relabelling, KKT test, refinement)
 ├── outputs/
 │   ├── r1/                            # R1 diagnostic plots (feature space, symbol distribution, timeline)
 │   ├── r4/                            # R4 learned P/E/π per initialization + log-likelihood histories
 │   ├── r5/                            # R5 convergence plots and summary tables
-│   └── r6/                            # R6 state summary, confusion tables, and heatmaps
+│   ├── r6/                            # R6 state summary, confusion tables, and heatmaps
+│   └── r7/                            # R7 summary tables, figures
 └── docs/
     ├── r1_dataset.md                  # R1 written report & downstream handoff guide for R2–R8
     ├── r2_model_design.md             # R2 choice of N = 4
     ├── r3_initialization.md           # R3 initial P, E, π
     ├── r4_baum_welch.md               # R4 algorithm, formulas, results, verification
     ├── r5_convergence.md              # R5 stopping criterion, monotonicity, log-likelihood curves
-    └── r6_results.md                  # R6 parameter interpretation & ground-truth evaluation
+    ├── r6_results.md                  # R6 parameter interpretation & ground-truth evaluation
+    └── r7_initial_values.md           # R7 initializations, stationarity check, local maxima
 ```
 
 ## Documentation
@@ -44,6 +48,7 @@ Unsupervised Hidden Markov Model (HMM) parameter learning with the **Baum–Welc
 - [R4 — Baum–Welch Algorithm](docs/r4_baum_welch.md)
 - [R5 — Convergence Analysis and Log-Likelihood Curves](docs/r5_convergence.md)
 - [R6 — Results and State Interpretation](docs/r6_results.md)
+- [R7 — Different Initial Values and Local Maxima](docs/r7_initial_values.md)
 
 ## Tasks Tracker *(temporary — remove before submission)*
 
@@ -55,7 +60,7 @@ Unsupervised Hidden Markov Model (HMM) parameter learning with the **Baum–Welc
 | R4 | Baum–Welch algorithm | Scooby &Fadi | Done |
 | R5 | Convergence & log-likelihood plot | Waddah & Eman | Done |
 | R6 | Results & state interpretation | Eman | Done |
-| R7 | Comparing different initializations |ODI| Pending |
+| R7 | Comparing different initializations |Odai| Done |
 | R8 | Viterbi decoding / sequence likelihood | Karam | Pending |
 
 ## Reproducing R1 from Raw Data (Optional)
